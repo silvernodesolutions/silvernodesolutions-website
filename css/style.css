@@ -1118,96 +1118,124 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
 }
 
 
-/* ================= ANIMATED HERO NETWORK ================= */
 
-/* Gentle breathing motion */
+/* ================= HERO NETWORK - REFINED ANIMATION ================= */
+
+/* Smooth breathing without interrupting rotation */
 .sn-hero-node {
   animation: sn-network-breathe 7s ease-in-out infinite;
   transition: filter 0.4s ease;
 }
 
 @keyframes sn-network-breathe {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.045);
-  }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
 }
 
-/* Slowly rotating network */
+/* Outer orbital track */
+.sn-hero-ring-1 {
+  border: 1px solid rgba(91, 157, 255, 0.22);
+  box-shadow:
+    0 0 14px rgba(47, 111, 237, 0.08),
+    inset 0 0 14px rgba(47, 111, 237, 0.04);
+  animation: sn-spin 34s linear infinite;
+}
+
+.sn-hero-ring-1::before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: -4px;
+  left: calc(50% - 4px);
+  border-radius: 50%;
+  background: #5b9dff;
+  box-shadow: 0 0 12px 3px rgba(91, 157, 255, 0.65);
+}
+
+/* Inner orbital track */
+.sn-hero-ring-2 {
+  border: 1px solid rgba(91, 157, 255, 0.38);
+  border-style: solid;
+  box-shadow:
+    0 0 16px rgba(47, 111, 237, 0.12),
+    inset 0 0 18px rgba(47, 111, 237, 0.05);
+  animation: sn-spin-rev 46s linear infinite;
+}
+
+.sn-hero-ring-2::before {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  top: -3px;
+  left: calc(50% - 2.5px);
+  border-radius: 50%;
+  background: #8bbaff;
+  box-shadow: 0 0 10px 3px rgba(91, 157, 255, 0.5);
+}
+
+/* Central hub rotation */
 .sn-node-hub {
-  transform-origin: center;
   animation: sn-network-rotate 45s linear infinite;
 }
 
 @keyframes sn-network-rotate {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Outer orbital rings */
-.sn-hero-ring-1 {
-  animation: sn-ring-clockwise 30s linear infinite;
-}
-
-.sn-hero-ring-2 {
-  animation: sn-ring-counter 42s linear infinite;
-}
-
-@keyframes sn-ring-clockwise {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 
-@keyframes sn-ring-counter {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
-}
-
-/* Pulsing connection points */
+/* Three nodes positioned precisely on the inner orbit */
 .sn-orbit-node {
-  animation: sn-node-pulse 2.8s ease-in-out infinite;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #8bbaff;
+  border-radius: 50%;
+  background: #0b0f16;
+  box-shadow:
+    0 0 8px rgba(91, 157, 255, 0.7),
+    0 0 18px rgba(47, 111, 237, 0.4);
+  animation: sn-node-glow 3s ease-in-out infinite;
 }
 
+/* Top */
+.sn-orbit-node-a {
+  top: calc(50% - 131px);
+  left: calc(50% - 5px);
+  animation-delay: 0s;
+}
+
+/* Bottom left */
 .sn-orbit-node-b {
-  animation-delay: 0.9s;
+  top: calc(50% + 58px);
+  left: calc(50% - 114px);
+  animation-delay: 1s;
 }
 
+/* Bottom right */
 .sn-orbit-node-c {
-  animation-delay: 1.8s;
+  top: calc(50% + 58px);
+  left: calc(50% + 104px);
+  animation-delay: 2s;
 }
 
-@keyframes sn-node-pulse {
+@keyframes sn-node-glow {
   0%, 100% {
-    opacity: 0.65;
-    filter: drop-shadow(0 0 2px #2f6fed);
+    box-shadow: 0 0 5px rgba(91, 157, 255, 0.4);
   }
   50% {
-    opacity: 1;
-    filter: drop-shadow(0 0 9px #5b9dff);
+    box-shadow:
+      0 0 12px 3px rgba(91, 157, 255, 0.8),
+      0 0 22px rgba(47, 111, 237, 0.45);
   }
 }
 
-/* More energetic response on hover */
+/* Hover: glow only. Never change animation speed. */
 .sn-hero-node:hover {
-  filter: drop-shadow(0 0 22px rgba(47, 111, 237, 0.3));
+  filter: drop-shadow(0 0 20px rgba(47, 111, 237, 0.3));
 }
 
-.sn-hero-node:hover .sn-node-hub {
-  animation-duration: 14s;
-}
-
-.sn-hero-node:hover .sn-hero-ring-1,
-.sn-hero-node:hover .sn-hero-ring-2 {
-  animation-duration: 12s;
-}
-
-/* Respect reduced-motion preferences */
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
   .sn-hero-node,
   .sn-node-hub,
@@ -1217,4 +1245,3 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
     animation: none !important;
   }
 }
-
