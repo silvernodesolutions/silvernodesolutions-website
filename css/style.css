@@ -250,8 +250,12 @@ a{ text-decoration: none; color: inherit; }
 
 .sn-hero-ctas .btn{ min-width: 190px; text-align: center; }
 
-/* Hero signature node mark */
-.sn-hero-node{
+
+/* =========================================================
+   HERO SIGNATURE NODE NETWORK
+   ========================================================= */
+
+.sn-hero-node {
   position: relative;
   width: 320px;
   height: 320px;
@@ -259,30 +263,42 @@ a{ text-decoration: none; color: inherit; }
   align-items: center;
   justify-content: center;
 }
-.sn-hero-ring{
+
+/* Orbital circles */
+.sn-hero-ring {
   position: absolute;
   border-radius: 50%;
   border: 1px solid var(--steel-line);
 }
-.sn-hero-ring-1{ inset: 0; animation: sn-spin 34s linear infinite; }
-.sn-hero-ring-2{ inset: 34px; border-style: dashed; border-color: var(--steel-line); animation: sn-spin-rev 46s linear infinite; }
 
-.sn-node-hub{
+.sn-hero-ring-1 {
+  inset: 0;
+  animation: sn-spin 34s linear infinite;
+}
+
+.sn-hero-ring-2 {
+  inset: 34px;
+  border-style: dashed;
+  border-color: var(--steel-line);
+  animation: sn-spin-rev 46s linear infinite;
+}
+
+/* Central hub */
+.sn-node-hub {
   position: relative;
   z-index: 2;
   width: 180px;
   height: 180px;
-  filter: drop-shadow(0 0 24px rgba(47,111,237,0.28));
+  filter: drop-shadow(0 0 24px rgba(47, 111, 237, 0.28));
   animation: sn-hub-breathe 5.5s ease-in-out infinite;
 }
 
-@keyframes sn-hub-breathe{
-  0%, 100%{ transform: scale(1); }
-  50%{ transform: scale(1.03); }
+@keyframes sn-hub-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
 }
 
-
-/* Three stationary blue connection nodes */
+/* Three stationary connection nodes */
 .sn-orbit-node {
   position: absolute;
   width: 10px;
@@ -293,33 +309,36 @@ a{ text-decoration: none; color: inherit; }
   box-shadow:
     0 0 5px 2px rgba(52, 120, 232, 0.45),
     0 0 12px 3px rgba(47, 111, 237, 0.2);
+  transform: translate(-50%, -50%);
 }
 
-/* Top */
+/* Top node */
 .sn-orbit-node-a {
-  top: calc(6% + 4px);
+  top: 10.6%;
   left: 50%;
 }
 
-/* Bottom left */
+/* Bottom-left node */
 .sn-orbit-node-b {
-  bottom: 10%;
-  left: 14%;
+  top: 77.8%;
+  left: 22.2%;
 }
 
-/* Bottom right */
+/* Bottom-right node */
 .sn-orbit-node-c {
-  bottom: 18%;
-  right: 8%;
+  top: 77.8%;
+  left: 77.8%;
 }
 
-
-@keyframes sn-spin{ to{ transform: rotate(360deg); } }
-@keyframes sn-spin-rev{ to{ transform: rotate(-360deg); } }
-@keyframes sn-float{
-  0%, 100%{ transform: translateY(0); }
-  50%{ transform: translateY(-10px); }
+/* Orbital rotation */
+@keyframes sn-spin {
+  to { transform: rotate(360deg); }
 }
+
+@keyframes sn-spin-rev {
+  to { transform: rotate(-360deg); }
+}
+
 
 /* =========================================================
    MARQUEE
@@ -1139,122 +1158,3 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
   }
 }
 
-
-
-
-
-/* ================= HERO NETWORK - DESKTOP ================= */
-
-/* Gentle breathing effect */
-.sn-hero-node {
-  position: relative;
-  animation: sn-network-breathe 7s ease-in-out infinite;
-  transition: filter 0.4s ease;
-}
-
-@keyframes sn-network-breathe {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.035); }
-}
-
-/* Outer orbital circle */
-.sn-hero-ring-1 {
-  border: 1px solid rgba(91, 157, 255, 0.3);
-  border-style: solid;
-  box-shadow: 0 0 16px rgba(47, 111, 237, 0.12);
-  animation: sn-spin 34s linear infinite;
-}
-
-/* Inner orbital circle */
-.sn-hero-ring-2 {
-  border: 1px solid rgba(91, 157, 255, 0.5);
-  border-style: solid;
-  box-shadow:
-    0 0 16px rgba(47, 111, 237, 0.16),
-    inset 0 0 18px rgba(47, 111, 237, 0.06);
-  animation: sn-spin-rev 46s linear infinite;
-}
-
-/* Central rotating hub */
-.sn-node-hub {
-  position: relative;
-  z-index: 2;
-  width: 56.25%;
-  height: 56.25%;
-  filter: drop-shadow(0 0 24px rgba(47, 111, 237, 0.28));
-  animation: sn-network-rotate 45s linear infinite;
-}
-
-@keyframes sn-network-rotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* Three stationary bright blue connection nodes */
-.sn-orbit-node {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border: 1px solid #9bc5ff;
-  border-radius: 50%;
-  background: #2f78ff;
-  box-shadow:
-    0 0 7px 3px rgba(47, 120, 255, 0.8),
-    0 0 18px 6px rgba(47, 111, 237, 0.45);
-  animation: sn-node-glow 3s ease-in-out infinite;
-  transform: translate(-50%, -50%);
-}
-
-/* Top node */
-.sn-orbit-node-a {
-  top: 9.1%;
-  left: 50%;
-  animation-delay: 0s;
-}
-
-/* Bottom-left node */
-.sn-orbit-node-b {
-  top: 69.1%;
-  left: 15.9%;
-  animation-delay: 1s;
-}
-
-/* Bottom-right node */
-.sn-orbit-node-c {
-  top: 69.1%;
-  left: 84.1%;
-  animation-delay: 2s;
-}
-
-/* Blue glow pulse - position remains stationary */
-@keyframes sn-node-glow {
-  0%, 100% {
-    background: #2468e8;
-    box-shadow:
-      0 0 6px 2px rgba(47, 120, 255, 0.65),
-      0 0 14px 4px rgba(47, 111, 237, 0.35);
-  }
-
-  50% {
-    background: #5b9dff;
-    box-shadow:
-      0 0 10px 4px rgba(91, 157, 255, 0.95),
-      0 0 24px 8px rgba(47, 111, 237, 0.65);
-  }
-}
-
-/* Hover adds glow without interrupting rotation */
-.sn-hero-node:hover {
-  filter: drop-shadow(0 0 20px rgba(47, 111, 237, 0.3));
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  .sn-hero-node,
-  .sn-node-hub,
-  .sn-hero-ring-1,
-  .sn-hero-ring-2,
-  .sn-orbit-node {
-    animation: none !important;
-  }
-}
