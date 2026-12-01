@@ -1009,91 +1009,111 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
 
 /* ================= SHOWCASE BANNER ================= */
 
+
 .sn-showcase-banner {
-  padding: 34px 0;
-  background: #0b0f16;
-  border-bottom: 1px solid #202834;
+  position: relative;
+  width: 100%;
+  padding: 58px 0;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(30, 94, 255, 0.13) 0%,
+      rgba(30, 94, 255, 0.035) 42%,
+      transparent 75%
+    ),
+    linear-gradient(110deg, #0c1422, #0b0f16 55%, #10192a);
+  border-top: 1px solid #26364d;
+  border-bottom: 1px solid #26364d;
 }
 
 .sn-showcase-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
-  padding: 30px 36px;
-  border: 1px solid rgba(91, 157, 255, 0.25);
-  border-radius: 12px;
-  background: linear-gradient(
-    110deg,
-    #101c30 0%,
-    #0d1421 55%,
-    #0b111c 100%
-  );
+  gap: 45px;
+  padding: 18px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
 }
 
 .sn-showcase-copy {
-  max-width: 650px;
+  max-width: 750px;
 }
 
 .sn-showcase-label {
-  margin-bottom: 10px;
+  margin-bottom: 14px;
   color: #5b9dff;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 2px;
+  font-size: 12px;
+  letter-spacing: 2.5px;
   font-weight: 500;
 }
 
 .sn-showcase-copy h2 {
-  margin-bottom: 10px;
+  margin-bottom: 15px;
   color: #f1f3f5;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(21px, 2.5vw, 29px);
+  font-size: clamp(28px, 3.5vw, 40px);
   font-weight: 600;
+  line-height: 1.2;
 }
 
 .sn-showcase-copy p:last-child {
+  max-width: 680px;
   margin-bottom: 0;
   color: #aab4c2;
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.8;
 }
 
 .sn-showcase-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 13px;
   flex-shrink: 0;
-  padding: 14px 22px;
+  padding: 17px 26px;
+  border: 1px solid #3975ff;
   border-radius: 5px;
   background: #1e5eff;
   color: #ffffff;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   text-decoration: none;
-  transition: background 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 0 0 rgba(30, 94, 255, 0);
+  transition: all 0.25s ease;
 }
 
 .sn-showcase-btn:hover {
   background: #3975ff;
   color: #ffffff;
-  transform: translateY(-2px);
+  border-color: #72a4ff;
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 12px rgba(30, 94, 255, 0.55),
+    0 0 30px rgba(30, 94, 255, 0.35),
+    0 0 55px rgba(30, 94, 255, 0.15);
 }
 
 @media (max-width: 767px) {
   .sn-showcase-banner {
-    padding: 24px 0;
+    padding: 42px 0;
   }
 
   .sn-showcase-inner {
     flex-direction: column;
     align-items: flex-start;
-    padding: 25px 22px;
-    gap: 22px;
+    gap: 25px;
+  }
+
+  .sn-showcase-copy h2 {
+    font-size: 29px;
   }
 
   .sn-showcase-btn {
     width: 100%;
   }
 }
+
