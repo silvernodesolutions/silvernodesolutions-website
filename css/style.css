@@ -297,7 +297,7 @@ a{ text-decoration: none; color: inherit; }
 
 /* Top */
 .sn-orbit-node-a {
-  top: 6%;
+  top: calc(6% + 4px);
   left: 50%;
 }
 
