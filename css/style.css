@@ -251,6 +251,7 @@ a{ text-decoration: none; color: inherit; }
 .sn-hero-ctas .btn{ min-width: 190px; text-align: center; }
 
 
+
 /* =========================================================
    HERO SIGNATURE NODE NETWORK
    ========================================================= */
@@ -262,6 +263,14 @@ a{ text-decoration: none; color: inherit; }
   display: flex;
   align-items: center;
   justify-content: center;
+  animation: sn-network-breathe 7s ease-in-out infinite;
+  transition: filter 0.4s ease;
+}
+
+/* Gentle network breathing */
+@keyframes sn-network-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
 }
 
 /* Orbital circles */
@@ -273,29 +282,34 @@ a{ text-decoration: none; color: inherit; }
 
 .sn-hero-ring-1 {
   inset: 0;
+  border-color: rgba(91, 157, 255, 0.3);
+  box-shadow: 0 0 16px rgba(47, 111, 237, 0.12);
   animation: sn-spin 34s linear infinite;
 }
 
 .sn-hero-ring-2 {
   inset: 34px;
   border-style: dashed;
-  border-color: var(--steel-line);
+  border-color: rgba(91, 157, 255, 0.5);
+  box-shadow:
+    0 0 16px rgba(47, 111, 237, 0.16),
+    inset 0 0 18px rgba(47, 111, 237, 0.06);
   animation: sn-spin-rev 46s linear infinite;
 }
 
-/* Central hub */
+/* Central rotating hub */
 .sn-node-hub {
   position: relative;
   z-index: 2;
   width: 180px;
   height: 180px;
   filter: drop-shadow(0 0 24px rgba(47, 111, 237, 0.28));
-  animation: sn-hub-breathe 5.5s ease-in-out infinite;
+  animation: sn-network-rotate 45s linear infinite;
 }
 
-@keyframes sn-hub-breathe {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.03); }
+@keyframes sn-network-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 /* Three stationary connection nodes */
@@ -338,6 +352,12 @@ a{ text-decoration: none; color: inherit; }
 @keyframes sn-spin-rev {
   to { transform: rotate(-360deg); }
 }
+
+/* Hover effect */
+.sn-hero-node:hover {
+  filter: drop-shadow(0 0 20px rgba(47, 111, 237, 0.3));
+}
+
 
 
 /* =========================================================
