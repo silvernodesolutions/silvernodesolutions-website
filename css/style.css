@@ -1120,17 +1120,12 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
 
 
 
-/* ================= HERO NETWORK - DESKTOP & MOBILE ================= */
 
-/* Responsive network container */
+/* ================= HERO NETWORK - DESKTOP ================= */
+
+/* Gentle breathing effect */
 .sn-hero-node {
   position: relative;
-  width: min(320px, 82vw);
-  aspect-ratio: 1 / 1;
-  height: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   animation: sn-network-breathe 7s ease-in-out infinite;
   transition: filter 0.4s ease;
 }
@@ -1140,57 +1135,31 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
   50% { transform: scale(1.035); }
 }
 
-/* Outer orbital ring */
+/* Outer orbital circle */
 .sn-hero-ring-1 {
-  inset: 0;
-  border: 1px solid rgba(91,157,255,0.3);
+  border: 1px solid rgba(91, 157, 255, 0.3);
   border-style: solid;
-  box-shadow: 0 0 16px rgba(47,111,237,0.12);
+  box-shadow: 0 0 16px rgba(47, 111, 237, 0.12);
   animation: sn-spin 34s linear infinite;
 }
 
-/* Inner orbital ring */
+/* Inner orbital circle */
 .sn-hero-ring-2 {
-  inset: 10.625%;
-  border: 1px solid rgba(91,157,255,0.5);
+  border: 1px solid rgba(91, 157, 255, 0.5);
   border-style: solid;
   box-shadow:
-    0 0 16px rgba(47,111,237,0.16),
-    inset 0 0 18px rgba(47,111,237,0.06);
+    0 0 16px rgba(47, 111, 237, 0.16),
+    inset 0 0 18px rgba(47, 111, 237, 0.06);
   animation: sn-spin-rev 46s linear infinite;
 }
 
-/* Glowing markers on orbital rings */
-.sn-hero-ring-1::before,
-.sn-hero-ring-2::before {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  background: #5b9dff;
-  box-shadow: 0 0 12px 3px rgba(91,157,255,0.65);
-}
-
-.sn-hero-ring-1::before {
-  width: 8px;
-  height: 8px;
-  top: -4px;
-  left: calc(50% - 4px);
-}
-
-.sn-hero-ring-2::before {
-  width: 6px;
-  height: 6px;
-  top: -3px;
-  left: calc(50% - 3px);
-}
-
-/* Central hub */
+/* Central rotating hub */
 .sn-node-hub {
   position: relative;
   z-index: 2;
   width: 56.25%;
   height: 56.25%;
-  filter: drop-shadow(0 0 24px rgba(47,111,237,0.28));
+  filter: drop-shadow(0 0 24px rgba(47, 111, 237, 0.28));
   animation: sn-network-rotate 45s linear infinite;
 }
 
@@ -1199,72 +1168,62 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
   to { transform: rotate(360deg); }
 }
 
-/* Three nodes - proportional positioning */
+/* Three stationary bright blue connection nodes */
 .sn-orbit-node {
   position: absolute;
   width: 10px;
   height: 10px;
-  border: 1px solid #8bbaff;
+  border: 1px solid #9bc5ff;
   border-radius: 50%;
-  background: #0b0f16;
-  box-shadow: 0 0 10px 3px rgba(91,157,255,0.55);
+  background: #2f78ff;
+  box-shadow:
+    0 0 7px 3px rgba(47, 120, 255, 0.8),
+    0 0 18px 6px rgba(47, 111, 237, 0.45);
   animation: sn-node-glow 3s ease-in-out infinite;
   transform: translate(-50%, -50%);
 }
 
-/* Top */
+/* Top node */
 .sn-orbit-node-a {
   top: 9.1%;
   left: 50%;
   animation-delay: 0s;
 }
 
-/* Bottom left */
+/* Bottom-left node */
 .sn-orbit-node-b {
   top: 69.1%;
   left: 15.9%;
   animation-delay: 1s;
 }
 
-/* Bottom right */
+/* Bottom-right node */
 .sn-orbit-node-c {
   top: 69.1%;
   left: 84.1%;
   animation-delay: 2s;
 }
 
+/* Blue glow pulse - position remains stationary */
 @keyframes sn-node-glow {
   0%, 100% {
-    box-shadow: 0 0 5px rgba(91,157,255,0.4);
-  }
-  50% {
+    background: #2468e8;
     box-shadow:
-      0 0 12px 3px rgba(91,157,255,0.8),
-      0 0 22px rgba(47,111,237,0.45);
+      0 0 6px 2px rgba(47, 120, 255, 0.65),
+      0 0 14px 4px rgba(47, 111, 237, 0.35);
+  }
+
+  50% {
+    background: #5b9dff;
+    box-shadow:
+      0 0 10px 4px rgba(91, 157, 255, 0.95),
+      0 0 24px 8px rgba(47, 111, 237, 0.65);
   }
 }
 
-/* Hover glow only - rotation never restarts */
+/* Hover adds glow without interrupting rotation */
 .sn-hero-node:hover {
-  filter: drop-shadow(0 0 20px rgba(47,111,237,0.3));
-}
-
-/* Mobile adjustments */
-@media (max-width: 767.98px) {
-  .sn-hero-node {
-    width: min(280px, 82vw);
-    margin: 30px auto 0;
-  }
-
-  .sn-orbit-node {
-    width: 9px;
-    height: 9px;
-  }
-
-  .sn-node-hub {
-    width: 56.25%;
-    height: 56.25%;
-  }
+  filter: drop-shadow(0 0 20px rgba(47, 111, 237, 0.3));
 }
 
 /* Accessibility */
