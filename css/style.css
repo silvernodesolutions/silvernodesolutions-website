@@ -1117,3 +1117,104 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
   }
 }
 
+
+/* ================= ANIMATED HERO NETWORK ================= */
+
+/* Gentle breathing motion */
+.sn-hero-node {
+  animation: sn-network-breathe 7s ease-in-out infinite;
+  transition: filter 0.4s ease;
+}
+
+@keyframes sn-network-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+/* Slowly rotating network */
+.sn-node-hub {
+  transform-origin: center;
+  animation: sn-network-rotate 45s linear infinite;
+}
+
+@keyframes sn-network-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Outer orbital rings */
+.sn-hero-ring-1 {
+  animation: sn-ring-clockwise 30s linear infinite;
+}
+
+.sn-hero-ring-2 {
+  animation: sn-ring-counter 42s linear infinite;
+}
+
+@keyframes sn-ring-clockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sn-ring-counter {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* Pulsing connection points */
+.sn-orbit-node {
+  animation: sn-node-pulse 2.8s ease-in-out infinite;
+}
+
+.sn-orbit-node-b {
+  animation-delay: 0.9s;
+}
+
+.sn-orbit-node-c {
+  animation-delay: 1.8s;
+}
+
+@keyframes sn-node-pulse {
+  0%, 100% {
+    opacity: 0.65;
+    filter: drop-shadow(0 0 2px #2f6fed);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 9px #5b9dff);
+  }
+}
+
+/* More energetic response on hover */
+.sn-hero-node:hover {
+  filter: drop-shadow(0 0 22px rgba(47, 111, 237, 0.3));
+}
+
+.sn-hero-node:hover .sn-node-hub {
+  animation-duration: 14s;
+}
+
+.sn-hero-node:hover .sn-hero-ring-1,
+.sn-hero-node:hover .sn-hero-ring-2 {
+  animation-duration: 12s;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .sn-hero-node,
+  .sn-node-hub,
+  .sn-hero-ring-1,
+  .sn-hero-ring-2,
+  .sn-orbit-node {
+    animation: none !important;
+  }
+}
+
