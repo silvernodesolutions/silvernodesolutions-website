@@ -351,9 +351,36 @@ a{ text-decoration: none; color: inherit; }
   to { transform: rotate(-360deg); }
 }
 
-/* Hover effect */
+/* Hover effect - brighter electric blue */
 .sn-hero-node:hover {
-  filter: drop-shadow(0 0 20px rgba(47, 111, 237, 0.3));
+  filter: drop-shadow(0 0 24px rgba(30, 94, 255, 0.55));
+}
+
+/* Brighten orbital rings */
+.sn-hero-node:hover .sn-hero-ring-1 {
+  border-color: rgba(30, 94, 255, 0.65);
+  box-shadow: 0 0 20px rgba(30, 94, 255, 0.3);
+}
+
+.sn-hero-node:hover .sn-hero-ring-2 {
+  border-color: rgba(30, 94, 255, 0.8);
+  box-shadow:
+    0 0 20px rgba(30, 94, 255, 0.35),
+    inset 0 0 20px rgba(30, 94, 255, 0.15);
+}
+
+/* Brighten central hub */
+.sn-hero-node:hover .sn-node-hub {
+  filter: drop-shadow(0 0 30px rgba(30, 94, 255, 0.65));
+}
+
+/* Brighten three connection nodes */
+.sn-hero-node:hover .sn-orbit-node {
+  background: #1E5EFF;
+  border-color: #80A8FF;
+  box-shadow:
+    0 0 8px 3px rgba(30, 94, 255, 0.65),
+    0 0 18px 5px rgba(30, 94, 255, 0.4);
 }
 
 
