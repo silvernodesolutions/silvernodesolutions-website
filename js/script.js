@@ -5,58 +5,62 @@
   var yearEl = document.getElementById('snYear');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // Mobile-only scroll reveal
-  (function () {
-    if (!window.matchMedia('(max-width: 767.98px)').matches) return;
+  
+// Mobile-only scroll reveal
+(function () {
+  if (!window.matchMedia('(max-width: 767.98px)').matches) return;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    if (!('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window)) return;
 
-    var revealElements = document.querySelectorAll(
-      '.sn-pillars .sn-pillar, ' +
-      '.sn-showcase-copy, ' +
-      '.sn-showcase-btn, ' +
-      '.sn-solutions .sn-card, ' +
-      '.sn-about-band .sn-body-lg, ' +
-      '.sn-about-band .sn-stat, ' +
-      '.sn-cta-inner > div, ' +
-      '.sn-cta-inner > a'
-    );
+  var revealElements = document.querySelectorAll(
+    '.sn-pillars .sn-pillar, ' +
+    '.sn-showcase-copy, ' +
+    '.sn-showcase-btn, ' +
+    '.sn-solutions .sn-card, ' +
+    '.sn-section:not(.sn-pillars):not(.sn-solutions) .sn-section-head, ' +
+    '.sn-section:not(.sn-pillars):not(.sn-solutions) .sn-card, ' +
+    '.sn-about-band .sn-body-lg, ' +
+    '.sn-about-band .sn-stat, ' +
+    '.sn-cta-inner > div, ' +
+    '.sn-cta-inner > a'
+  );
 
-    if (!revealElements.length) return;
+  if (!revealElements.length) return;
 
-    revealElements.forEach(function (element, index) {
-      element.classList.add('sn-mobile-reveal');
+  revealElements.forEach(function (element, index) {
+    element.classList.add('sn-mobile-reveal');
 
-      // Alternate horizontal direction for cards
-      if (
-        element.classList.contains('sn-pillar') ||
-        element.classList.contains('sn-card') ||
-        element.classList.contains('sn-stat')
-      ) {
-        element.classList.add(
-          index % 2 === 0 ? 'sn-reveal-left' : 'sn-reveal-right'
-        );
+    // Alternate direction classes; CSS keeps movement vertical
+    if (
+      element.classList.contains('sn-pillar') ||
+      element.classList.contains('sn-card') ||
+      element.classList.contains('sn-stat')
+    ) {
+      element.classList.add(
+        index % 2 === 0 ? 'sn-reveal-left' : 'sn-reveal-right'
+      );
+    }
+  });
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('sn-revealed');
+        observer.unobserve(entry.target);
       }
     });
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -35px 0px'
+  });
 
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('sn-revealed');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.12,
-      rootMargin: '0px 0px -35px 0px'
-    });
+  revealElements.forEach(function (element) {
+    observer.observe(element);
+  });
+})();
 
-    revealElements.forEach(function (element) {
-      observer.observe(element);
-    });
-  })();
   
   // Hero node-network canvas
   var canvas = document.getElementById('snNodeCanvas');
