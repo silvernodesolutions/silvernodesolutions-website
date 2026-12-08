@@ -366,15 +366,12 @@ a{ text-decoration: none; color: inherit; }
   border-top: 1px solid var(--steel-line);
   border-bottom: 1px solid var(--steel-line);
   overflow: hidden;
-  overflow-x: clip;
-  max-width: 100%;
   padding: 16px 0;
   white-space: nowrap;
 }
 .sn-marquee-track{
   display: flex;
   width: max-content;
-  will-change: transform;
   animation: sn-marquee 40s linear infinite;
   font-family: var(--font-display);
   font-weight: 600;
