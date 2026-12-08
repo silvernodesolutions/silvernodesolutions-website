@@ -1177,6 +1177,7 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
 }
 
 
+
 /* =========================================================
    MOBILE SCROLL REVEAL — SILVERNODE
    Mobile only. Desktop remains untouched.
@@ -1193,12 +1194,9 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
     will-change: opacity, transform;
   }
 
-  .sn-mobile-reveal.sn-reveal-left {
-    transform: translate3d(-24px, 12px, 0);
-  }
-
+  .sn-mobile-reveal.sn-reveal-left,
   .sn-mobile-reveal.sn-reveal-right {
-    transform: translate3d(24px, 12px, 0);
+    transform: translate3d(0, 20px, 0);
   }
 
   .sn-mobile-reveal.sn-revealed {
@@ -1219,6 +1217,7 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
     will-change: auto !important;
   }
 }
+
 
 /* Fix mobile horizontal overflow from large Bootstrap gutters */
 @media (max-width: 767.98px) {
