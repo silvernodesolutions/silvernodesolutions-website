@@ -1219,3 +1219,11 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
     will-change: auto !important;
   }
 }
+
+/* Fix mobile horizontal overflow from large Bootstrap gutters */
+@media (max-width: 767.98px) {
+  .sn-about-band .row.g-5,
+  .sn-who .row.g-5 {
+    --bs-gutter-x: 1.5rem;
+  }
+}
