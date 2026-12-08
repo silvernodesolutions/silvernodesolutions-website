@@ -1226,3 +1226,10 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
     --bs-gutter-x: 1.5rem;
   }
 }
+
+/* Fix founder section horizontal overflow on mobile */
+@media (max-width: 767.98px) {
+  .sn-founder .row.g-5.align-items-start {
+    --bs-gutter-x: 1.5rem;
+  }
+}
