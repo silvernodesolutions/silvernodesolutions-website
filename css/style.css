@@ -1261,18 +1261,20 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
   }
 }
 
-/* AI Solutions tab icon — match the other tab icons */
-#tab-ai-btn i,
+/* AI Solutions tab icon */
 #tab-ai-btn svg {
   color: var(--silver-4);
-  fill: currentColor;
-  transition: color 0.2s ease, filter 0.2s ease;
+  fill: none;
+  transition: color 0.2s ease;
 }
 
-/* Selected state */
-#tab-ai-btn.active i,
+/* Selected AI icon */
 #tab-ai-btn.active svg {
   color: var(--silver-1);
-  fill: currentColor;
-  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.45));
+}
+
+/* Only the chip borders and pins glow when selected */
+#tab-ai-btn.active svg rect,
+#tab-ai-btn.active svg path {
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.45));
 }
