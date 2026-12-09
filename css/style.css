@@ -1260,3 +1260,19 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
     --bs-gutter-x: 1.5rem;
   }
 }
+
+/* AI Solutions tab icon — match the other tab icons */
+#tab-ai-btn i,
+#tab-ai-btn svg {
+  color: var(--silver-4);
+  fill: currentColor;
+  transition: color 0.2s ease, filter 0.2s ease;
+}
+
+/* Selected state */
+#tab-ai-btn.active i,
+#tab-ai-btn.active svg {
+  color: var(--silver-1);
+  fill: currentColor;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.45));
+}
