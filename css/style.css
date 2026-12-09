@@ -326,20 +326,20 @@ a{ text-decoration: none; color: inherit; }
 
 /* Top node */
 .sn-orbit-node-a {
-  top: 13.3%;
+  top: 10.625%;
   left: 50%;
 }
 
 /* Bottom-left node */
 .sn-orbit-node-b {
-  top: 80%;
-  left: 21.1%;
+  top: 70.313%;
+  left: 15.14%;
 }
 
 /* Bottom-right node */
 .sn-orbit-node-c {
-  top: 80%;
-  left: 78.9%;
+  top: 70.313%;
+  left: 84.86%;
 }
 
 /* Orbital rotation */
