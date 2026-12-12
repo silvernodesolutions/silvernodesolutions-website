@@ -1279,87 +1279,79 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
   filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.45));
 }
 
-
-/* =========================================
-   AI TRIALS — HOMEPAGE SECTION
-   ========================================= */
+/* =========================================================
+   AI TRIALS — HOMEPAGE BANNER
+   ========================================================= */
 
 .sn-ai-trials {
+  --trial-purple: #7c3aed;
+  --trial-purple-bright: #a78bfa;
+  --trial-purple-light: #c4b5fd;
+  --trial-border: #392b50;
+
   position: relative;
-  padding: 32px 0 48px;
-  background: #05070a;
+  width: 100%;
+  padding: 58px 0;
+  overflow: hidden;
+  scroll-margin-top: 100px;
+
+  background:
+    radial-gradient(
+      ellipse at 78% 50%,
+      rgba(124, 58, 237, 0.15) 0%,
+      rgba(124, 58, 237, 0.035) 45%,
+      transparent 75%
+    ),
+    linear-gradient(
+      110deg,
+      #151020,
+      #100e19 55%,
+      #21152f
+    );
+
+  border-bottom: 1px solid var(--trial-border);
 }
+
+/* Inner layout */
 
 .sn-ai-trials-inner {
   position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  padding: 52px 48px;
-  border: 1px solid rgba(167, 139, 250, 0.22);
-  border-radius: 16px;
-
-  background: linear-gradient(
-    115deg,
-    #10101c 0%,
-    #171125 45%,
-    #24163b 100%
-  );
-}
-
-/* Subtle technical grid */
-
-.sn-ai-trials-inner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-
-  background-image:
-    linear-gradient(
-      rgba(167, 139, 250, 0.035) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(167, 139, 250, 0.035) 1px,
-      transparent 1px
-    );
-
-  background-size: 32px 32px;
+  padding: 18px 0;
 }
 
 /* Section label */
 
 .sn-ai-trials-label {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin: 0 0 16px;
 
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.8rem;
+  margin: 0 0 14px;
+
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 1.5px;
-  color: #c4b5fd;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--trial-purple-light);
 }
 
 .sn-ai-trials-label i {
   font-size: 1rem;
+  color: var(--trial-purple-bright);
 }
 
 /* Heading */
 
 .sn-ai-trials h2 {
-  max-width: 680px;
-  margin: 0 0 18px;
+  max-width: 750px;
+  margin: 0 0 15px;
 
-  font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-  color: #f5f3ff;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--silver-1);
 }
 
 /* Description */
@@ -1368,10 +1360,10 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
   max-width: 680px;
   margin: 0 0 24px;
 
-  font-family: "Inter", sans-serif;
-  font-size: 1rem;
+  font-family: var(--font-body);
+  font-size: 15px;
   line-height: 1.8;
-  color: #cfc7df;
+  color: var(--ink);
 }
 
 /* Feature indicators */
@@ -1381,7 +1373,7 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 22px;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
 }
 
 .sn-ai-trials-features span {
@@ -1389,34 +1381,36 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
   align-items: center;
   gap: 8px;
 
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 500;
-  color: #ddd6fe;
+  color: var(--silver-2);
 }
 
 .sn-ai-trials-features i {
-  color: #a78bfa;
+  color: var(--trial-purple-bright);
   font-size: 0.9rem;
+  flex-shrink: 0;
 }
 
-/* Primary CTA */
+/* AI Trials CTA */
 
 .sn-ai-trials-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 13px;
+  flex-shrink: 0;
 
-  padding: 15px 26px;
-  border: 1px solid #8b5cf6;
-  border-radius: 8px;
+  padding: 17px 26px;
+  border: 1px solid var(--trial-purple-bright);
+  border-radius: var(--radius-sm);
 
-  background: #7c3aed;
+  background: var(--trial-purple);
   color: #ffffff;
 
-  font-family: "Inter", sans-serif;
-  font-size: 0.95rem;
+  font-family: var(--font-body);
+  font-size: 15px;
   font-weight: 600;
   text-decoration: none;
 
@@ -1427,17 +1421,24 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
     box-shadow 0.25s ease;
 }
 
+/* Purple glow on hover */
+
 .sn-ai-trials-btn:hover {
   background: #6d28d9;
-  border-color: #a78bfa;
   color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25);
+  border-color: var(--trial-purple-light);
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 0 12px rgba(124, 58, 237, 0.45),
+    0 0 30px rgba(124, 58, 237, 0.25),
+    0 0 55px rgba(124, 58, 237, 0.1);
 }
 
 .sn-ai-trials-btn:focus-visible {
-  outline: 3px solid #c4b5fd;
-  outline-offset: 4px;
+  outline: 2px solid var(--trial-purple-light);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
 }
 
 .sn-ai-trials-btn i {
@@ -1465,35 +1466,24 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
 /* Tablet */
 
 @media (max-width: 991.98px) {
-  .sn-ai-trials-inner {
-    padding: 40px 32px;
-  }
-
-  .sn-ai-trials {
-    padding: 24px 0 40px;
+  .sn-ai-trials .row {
+    --bs-gutter-x: 1.5rem;
   }
 }
 
 /* Mobile */
 
-@media (max-width: 575.98px) {
+@media (max-width: 767.98px) {
   .sn-ai-trials {
-    padding: 20px 0 32px;
+    padding: 42px 0;
   }
 
   .sn-ai-trials-inner {
-    padding: 30px 22px;
-    border-radius: 12px;
+    padding: 0;
   }
 
   .sn-ai-trials h2 {
-    font-size: 1.9rem;
-    line-height: 1.2;
-  }
-
-  .sn-ai-trials-description {
-    font-size: 0.95rem;
-    line-height: 1.7;
+    font-size: 29px;
   }
 
   .sn-ai-trials-features {
@@ -1505,12 +1495,11 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
 
   .sn-ai-trials-btn {
     width: 100%;
-    padding: 15px 20px;
   }
 
   .sn-ai-trials-label {
-    font-size: 0.72rem;
-    letter-spacing: 1px;
+    font-size: 12px;
+    letter-spacing: 1.8px;
   }
 }
 
