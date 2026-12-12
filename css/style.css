@@ -1278,3 +1278,252 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
 #tab-ai-btn.active svg path {
   filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.45));
 }
+
+
+/* =========================================
+   AI TRIALS — HOMEPAGE SECTION
+   ========================================= */
+
+.sn-ai-trials {
+  position: relative;
+  padding: 32px 0 48px;
+  background: #05070a;
+}
+
+.sn-ai-trials-inner {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 52px 48px;
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  border-radius: 16px;
+
+  background: linear-gradient(
+    115deg,
+    #10101c 0%,
+    #171125 45%,
+    #24163b 100%
+  );
+}
+
+/* Subtle technical grid */
+
+.sn-ai-trials-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(167, 139, 250, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(167, 139, 250, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 32px 32px;
+}
+
+/* Section label */
+
+.sn-ai-trials-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: #c4b5fd;
+}
+
+.sn-ai-trials-label i {
+  font-size: 1rem;
+}
+
+/* Heading */
+
+.sn-ai-trials h2 {
+  max-width: 680px;
+  margin: 0 0 18px;
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: #f5f3ff;
+}
+
+/* Description */
+
+.sn-ai-trials-description {
+  max-width: 680px;
+  margin: 0 0 24px;
+
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #cfc7df;
+}
+
+/* Feature indicators */
+
+.sn-ai-trials-features {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-bottom: 30px;
+}
+
+.sn-ai-trials-features span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #ddd6fe;
+}
+
+.sn-ai-trials-features i {
+  color: #a78bfa;
+  font-size: 0.9rem;
+}
+
+/* Primary CTA */
+
+.sn-ai-trials-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  padding: 15px 26px;
+  border: 1px solid #8b5cf6;
+  border-radius: 8px;
+
+  background: #7c3aed;
+  color: #ffffff;
+
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.sn-ai-trials-btn:hover {
+  background: #6d28d9;
+  border-color: #a78bfa;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25);
+}
+
+.sn-ai-trials-btn:focus-visible {
+  outline: 3px solid #c4b5fd;
+  outline-offset: 4px;
+}
+
+.sn-ai-trials-btn i {
+  transition: transform 0.25s ease;
+}
+
+.sn-ai-trials-btn:hover i {
+  transform: translateX(4px);
+}
+
+/* AI node illustration */
+
+.sn-ai-trials-visual {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+}
+
+.sn-ai-trials-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Tablet */
+
+@media (max-width: 991.98px) {
+  .sn-ai-trials-inner {
+    padding: 40px 32px;
+  }
+
+  .sn-ai-trials {
+    padding: 24px 0 40px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 575.98px) {
+  .sn-ai-trials {
+    padding: 20px 0 32px;
+  }
+
+  .sn-ai-trials-inner {
+    padding: 30px 22px;
+    border-radius: 12px;
+  }
+
+  .sn-ai-trials h2 {
+    font-size: 1.9rem;
+    line-height: 1.2;
+  }
+
+  .sn-ai-trials-description {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .sn-ai-trials-features {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .sn-ai-trials-btn {
+    width: 100%;
+    padding: 15px 20px;
+  }
+
+  .sn-ai-trials-label {
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .sn-ai-trials-btn,
+  .sn-ai-trials-btn i {
+    transition: none;
+  }
+
+  .sn-ai-trials-btn:hover,
+  .sn-ai-trials-btn:hover i {
+    transform: none;
+  }
+}
