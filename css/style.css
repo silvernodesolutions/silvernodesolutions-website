@@ -1102,13 +1102,18 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
   padding: 58px 0;
   overflow: hidden;
   background:
-    radial-gradient(
-      ellipse at 50% 50%,
-      rgba(30, 94, 255, 0.13) 0%,
-      rgba(30, 94, 255, 0.035) 42%,
-      transparent 75%
-    ),
-    linear-gradient(110deg, #0c1422, #0b0f16 55%, #10192a);
+  radial-gradient(
+    ellipse at 78% 50%,
+    rgba(30, 94, 255, 0.15) 0%,
+    rgba(30, 94, 255, 0.035) 45%,
+    transparent 75%
+  ),
+  linear-gradient(
+    110deg,
+    #101820,
+    #0e131f 55%,
+    #152541
+  );
   border-top: 1px solid #26364d;
   border-bottom: 1px solid #26364d;
 }
