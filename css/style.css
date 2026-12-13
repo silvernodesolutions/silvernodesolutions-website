@@ -266,7 +266,8 @@ a{ text-decoration: none; color: inherit; }
   align-items: center;
   justify-content: center;
   animation: sn-network-breathe 7s ease-in-out infinite;
-  transition: filter 0.4s ease;
+  transition: filter 0.18s ease-out;
+  will-change: filter, transform;
 }
 
 
@@ -1525,3 +1526,26 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
   filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.45));
 }
 
+/* =========================================================
+   HERO NODE — SMOOTH HOVER OPTIMIZATION
+   ========================================================= */
+
+.sn-hero-ring-1,
+.sn-hero-ring-2 {
+  transition:
+    border-color 0.18s ease-out,
+    box-shadow 0.18s ease-out;
+  will-change: transform;
+}
+
+.sn-node-hub {
+  transition: filter 0.18s ease-out;
+  will-change: transform, filter;
+}
+
+.sn-orbit-node {
+  transition:
+    background-color 0.18s ease-out,
+    border-color 0.18s ease-out,
+    box-shadow 0.18s ease-out;
+}
