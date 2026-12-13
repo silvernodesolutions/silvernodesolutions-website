@@ -161,3 +161,33 @@
     }, 200);
   });
  })();
+
+  (() => {
+    const backToTop = document.getElementById("sn-back-to-top");
+
+    if (!backToTop) return;
+
+    const updateBackToTop = () => {
+      backToTop.classList.toggle(
+        "is-visible",
+        window.scrollY > 400
+      );
+    };
+
+    window.addEventListener("scroll", updateBackToTop, {
+      passive: true
+    });
+
+    updateBackToTop();
+
+    backToTop.addEventListener("click", () => {
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      window.scrollTo({
+        top: 0,
+        behavior: reduceMotion ? "instant" : "smooth"
+      });
+    });
+  })();
