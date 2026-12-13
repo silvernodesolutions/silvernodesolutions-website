@@ -162,32 +162,44 @@
   });
  })();
 
-  (() => {
+  /* =========================================================
+   MOBILE BACK TO TOP
+   ========================================================= */
+
+(function () {
+
+  function initBackToTop() {
     const backToTop = document.getElementById("sn-back-to-top");
 
     if (!backToTop) return;
 
-    const updateBackToTop = () => {
+    function updateBackToTop() {
       backToTop.classList.toggle(
         "is-visible",
-        window.scrollY > 400
+        window.scrollY > 200
       );
-    };
+    }
 
     window.addEventListener("scroll", updateBackToTop, {
       passive: true
     });
 
-    updateBackToTop();
-
-    backToTop.addEventListener("click", () => {
-      const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-
+    backToTop.addEventListener("click", function () {
       window.scrollTo({
         top: 0,
-        behavior: reduceMotion ? "instant" : "smooth"
+        behavior: window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches ? "instant" : "smooth"
       });
     });
-  })();
+
+    updateBackToTop();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initBackToTop);
+  } else {
+    initBackToTop();
+  }
+
+})();
