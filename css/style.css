@@ -1338,11 +1338,7 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
   font-weight: 600;
   text-decoration: none;
 
-  transition:
-    background 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+ 
 }
 
 /* Purple glow on hover */
