@@ -18,6 +18,11 @@
     '.sn-pillars .sn-pillar, ' +
     '.sn-showcase-copy, ' +
     '.sn-showcase-btn, ' +
+    '.sn-ai-trials-label, ' +
+    '.sn-ai-trials h2, ' +
+    '.sn-ai-trials-description, ' +
+    '.sn-ai-trials-features, ' +
+    '.sn-ai-trials-btn, ' +
     '.sn-solutions .sn-card, ' +
     '.sn-section:not(.sn-pillars):not(.sn-solutions) .sn-section-head, ' +
     '.sn-section:not(.sn-pillars):not(.sn-solutions) .sn-card, ' +
@@ -25,7 +30,7 @@
     '.sn-about-band .sn-stat, ' +
     '.sn-cta-inner > div, ' +
     '.sn-cta-inner > a'
-  );
+);
 
   if (!revealElements.length) return;
 
