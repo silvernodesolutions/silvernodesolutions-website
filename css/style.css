@@ -1383,6 +1383,14 @@ textarea.sn-input{ resize: vertical; min-height: 140px; }
   height: auto;
 }
 
+/* Desktop hover transition */
+
+@media (min-width: 768px) {
+  .sn-ai-trials-btn {
+    transition: all 0.25s ease;
+  }
+}
+
 /* Tablet */
 
 @media (max-width: 991.98px) {
